@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zago Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #2a2a2a, #000);
+      color: #fff;
+      height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      height: 60px;
+      background: #1f1f23;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      display: flex;
+      height: calc(100vh - 60px);
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 220px;
+      background: linear-gradient(180deg, #2b2b2f, #1c1c1f);
+      padding: 25px 20px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #ddd;
+      text-decoration: none;
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+
+    .sidebar a.active,
+    .sidebar a:hover {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .logout {
+      position: absolute;
+      bottom: 25px;
+      color: #ff4d4d;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    /* ===== MAIN ===== */
+    .main {
+      flex: 1;
+      padding: 30px 35px;
+    }
+
+    .main h2 {
+      font-size: 26px;
+      margin-bottom: 25px;
+    }
+
+    /* ===== CARDS ===== */
+    .cards {
+      display: flex;
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    .card {
+      flex: 1;
+      background: #2a2a2f;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+
+    .card p {
+      color: #bbb;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+    }
+
+    /* ===== TABLE ===== */
+    .table-box {
+      background: #2a2a2f;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .table-box h3 {
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead {
+      background: #1f1f23;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #3a3a3a;
+    }
+
+    th {
+      font-weight: 600;
+      color: #ccc;
+    }
+
+    tbody tr:hover {
+      background: #34343a;
+    }
+
+    .status-aktif {
+      color: #4caf50;
+      font-weight: 600;
+    }
+
+    .status-belum {
+      color: #ff9800;
+      font-weight: 600;
+    }
+
+    .status-lunas {
+      color: #03a9f4;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Zago</h1>
+    <div class="header-right">
+      🔔 👤 Admin
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <a href="#" class="active">Dashboard</a>
+      <a href="kelola-baju.html">Kelola Baju</a>
+      <a href="data-pelanggan.html">Data Pelanggan</a>
+
+
+      <a href="#" class="logout">Log Out</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+      <h2>Dashboard</h2>
+
+      <div class="cards">
+        <div class="card">
+          <p>Total Pesanan</p>
+          <h3>5</h3>
+        </div>
+        <div class="card">
+          <p>Total Income</p>
+          <h3>Rp. 1.000.000++</h3>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <h3>Penyewa</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama</th>
+              <th>Model</th>
+              <th>Tanggal Sewa</th>
+              <th>Berakhir</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>106</td>
+              <td>Sitti</td>
+              <td>Baju Bodo Navy</td>
+              <td>19-12-2025</td>
+              <td>20-12-2025</td>
+              <td class="status-aktif">Aktif</td>
+            </tr>
+            <tr>
+              <td>105</td>
+              <td>Dika</td>
+              <td>Jas Tutu hitam</td>
+              <td>16-12-2025</td>
+              <td>17-12-2025</td>
+              <td class="status-belum">Belum Lunas</td>
+            </tr>
+            <tr>
+              <td>104</td>
+              <td>Dika</td>
+              <td>Baju Bodo Anak</td>
+              <td>15-12-2025</td>
+              <td>17-12-2025</td>
+              <td class="status-lunas">Lunas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
